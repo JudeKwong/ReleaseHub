@@ -137,15 +137,15 @@ releases\0.1.0\
 - 自包含单文件无需目标机安装 .NET 运行时；README、CHANGELOG、MIT 许可、第三方声明、LiquidGlass 许可与 NOTICE 全部随产物保留；`SHA256SUMS.txt` 列出便携文件夹中每个文件的 SHA-256。
 - 打包后的发布版实际启动探针：退出码 0、扫描到 16 个项目、`glassRequested=True / glassIsActive=True / glassHasFailed=False / renderTier=2`、没有应用错误日志；结果见 [docs/qa/release-live-probe.txt](qa/release-live-probe.txt)。
 - `tools\publish-release.ps1` 先在 `artifacts\release-staging\` 中发布、组装与校验，再只复制最终便携文件夹到 `releases\<版本>\`；暂存目录结束后清空。旧的 `dist\ReleaseDeck` 重复副本已删除。
-- 源版本的 `Version` 仍是 `0.1.0`，没有自动改主版本号。数值正式版按规则还应上传 GitHub Release 并回读核对全部资产；这一项没有执行，因为 `ReleaseHub` 还没有配置远端仓库 / tag，且上传需要明确的仓库与确认。
+- 源版本的 `Version` 仍是 `0.1.0`，没有自动改主版本号。2026-12-26 已正式发布到 [GitHub Releases](https://github.com/JudeKwong/ReleaseHub/releases/tag/v0.1.0)（公开仓库 `JudeKwong/ReleaseHub`，tag `v0.1.0`）：上传草稿后，逐项回读 3 个资产的名称、字节数与 GitHub 返回的 SHA-256 digest，一致后才公开；公开后再次回读 `draft=false`、tag 与资产一致。资产为单文件 EXE（72,888,257 字节）、完整便携包 ZIP（67,069,490 字节）与 `SHA256SUMS.txt`；直接下载 URL 均可到达。
+- 官网 [ReleaseHub.JudeKwong.com](https://ReleaseHub.JudeKwong.com/) 已部署到 Cloudflare Workers Static Assets；`Release-Hub.JudeKwong.com` 通过同一个 Worker 的 301 跳转到主域名，保留路径与查询参数；两域名 HTTPS、静态资源、404 页面与自定义域名 DNS 均已在线回读。
 
 ## 7. 尚未执行 / 不宣称已验证
 
-1. **真实 GitHub 上传与正式发布**：没有对真实仓库执行 `gh release create` 或修改远端草稿；只验证了本机 gh 登录状态、API 命令构造、本地假 gh 的完整状态机与回读比对。第一次真实使用建议先在测试仓库、测试 tag 上确认 gh 权限。
-2. **人工鼠标键盘点选**：桌面自动化授权超时，未做。界面由真实窗口自渲染快照、Windows OCR、对话框真实构造与自动化向导驱动验证；交互控件的 hover / 焦点样式与首用手感没有被人工目视确认。
-3. **真实桌面玻璃视觉**：见第 2 节，状态、失败回退逻辑、黄金哈希已验；桌面背景上的折射观感待你在真实桌面确认。
-4. **真实 CHANGELOG 提交后的恢复**：同状态判定已由未跟踪产物清理场景覆盖，没有让自动化替用户执行 git commit。
-5. **真实商店 / AMO 状态**：按设计仅手动字段，ReleaseDeck 不抓取、不提交。
+1. **人工鼠标键盘点选**：桌面自动化授权超时，未做。界面由真实窗口自渲染快照、Windows OCR、对话框真实构造与自动化向导驱动验证；交互控件的 hover / 焦点样式与首用手感没有被人工目视确认。
+2. **真实桌面玻璃视觉**：见第 2 节，状态、失败回退逻辑、黄金哈希已验；桌面背景上的折射观感待你在真实桌面确认。
+3. **真实 CHANGELOG 提交后的恢复**：同状态判定已由未跟踪产物清理场景覆盖，没有让自动化替用户执行 git commit。
+4. **真实商店 / AMO 状态**：按设计仅手动字段，ReleaseDeck 不抓取、不提交。
 
 ## 复现
 
