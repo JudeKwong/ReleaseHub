@@ -1,0 +1,14 @@
+time=2026-12-26T20:28:42.5570237+08:00
+glassConfigEnabled=True
+glassStyle=Natural
+sessionGlassDisabled=False
+glassRequested=True
+glassFallback=False
+glassIsActive=True
+glassHasFailed=False
+windowState=Normal
+windowActual=1260x810
+renderTier=2
+selected=BetterOneDrive
+projects=16
+rows=16

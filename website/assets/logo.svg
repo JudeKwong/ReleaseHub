@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 56" role="img" aria-label="ReleaseDeck">
+  <rect width="56" height="56" rx="14" fill="#d3e4fb"/>
+  <g fill="#0f1723">
+    <rect x="14.8" y="16.5" width="28" height="5.3" rx="2.65"/>
+    <rect x="14.8" y="25.3" width="23" height="5.3" rx="2.65" fill="#14202f"/>
+    <rect x="20" y="34" width="22" height="5.3" rx="2.65" fill="#1b2a40"/>
+  </g>
+  <text x="70" y="36" font-family="Segoe UI, sans-serif" font-weight="600" font-size="27" fill="#f5f8fc">ReleaseDeck</text>
+</svg>

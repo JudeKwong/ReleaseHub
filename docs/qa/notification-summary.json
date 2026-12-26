@@ -1,0 +1,11 @@
+{
+    "passed":  true,
+    "windowsShown":  true,
+    "islandAttempted":  true,
+    "islandOk":  true,
+    "islandMessage":  "已推送到 WinIslands",
+    "port":  9368,
+    "tokenInConfig":  false,
+    "tokenInAppLog":  false,
+    "requestPreview":  "POST /v1/island/push HTTP/1.1\nHost: 127.0.0.1:9368\nX-WinIslands-Token: ***\nContent-Type: application/json; charset=utf-8\nContent-Length: 212\n\n{\"id\":\"releasedeck-notify-probe\",\"title\":\"ReleaseDeck notify probe\",\"body\":\"Local notification and WinIslands endpoint test. No secrets.\",\"type\":\"success\",\"duration_seconds\":20,\"priority\":\"normal\",\"theme\":\"dark\"}"
+}

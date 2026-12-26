@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+/qa/
+/artifacts/
+/releases/
+.wrangler/
+website-worker/.wrangler/
+docs/qa/final-scan.txt
+.ptc-repl-*.js

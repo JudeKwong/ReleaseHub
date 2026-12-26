@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReleaseDeck 发布台 — 把版本、预检与发布理清在一屏</title>
+  <meta name="description" content="ReleaseDeck 是一个本地优先的 Windows 发布工作台：汇总版本证据、只读预检、编辑 CHANGELOG，并把 GitHub Release 的草稿、核对与发布交给你确认。">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080b10">
+  <link rel="canonical" href="https://releasehub.judekwong.com/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ReleaseDeck 发布台">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="ReleaseDeck — 把发布，理清楚。">
+  <meta property="og:description" content="版本、预检与 GitHub Release，收进一个本地优先的 Windows 工作台。ReleaseDeck 0.1.0 现已发布。">
+  <meta property="og:url" content="https://releasehub.judekwong.com/">
+  <meta property="og:image" content="https://releasehub.judekwong.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ReleaseDeck 发布台：把发布，理清楚。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ReleaseDeck — 把发布，理清楚。">
+  <meta name="twitter:description" content="本地优先的 Windows 发布工作台。版本、预检与 GitHub Release，一屏理清。">
+  <meta name="twitter:image" content="https://releasehub.judekwong.com/assets/og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ReleaseDeck",
+    "alternateName": "发布台",
+    "description": "本地优先的 Windows 发布工作台：版本证据、只读预检、CHANGELOG 预览确认与 GitHub Release 草稿核对。",
+    "url": "https://releasehub.judekwong.com/",
+    "downloadUrl": "https://github.com/JudeKwong/ReleaseHub/releases/tag/v0.1.0",
+    "codeRepository": "https://github.com/JudeKwong/ReleaseHub",
+    "operatingSystem": "Windows 10 2004+, Windows 11",
+    "applicationCategory": "DeveloperApplication",
+    "softwareVersion": "0.1.0",
+    "license": "https://opensource.org/license/mit",
+    "author": { "@type": "Person", "name": "Jude Kwong", "url": "https://github.com/JudeKwong" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="ReleaseDeck 发布台 首页">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#d3e4fb"/>
+          <g fill="#0f1723">
+            <rect x="17" y="19" width="31" height="6" rx="3"/>
+            <rect x="17" y="29" width="25" height="6" rx="3" fill="#14202f"/>
+            <rect x="24" y="39" width="24" height="6" rx="3" fill="#1b2a40"/>
+          </g>
+        </svg>
+        <span class="brand-name">ReleaseDeck</span>
+        <span class="brand-cn">发布台</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="打开导航">
+        <span></span><span></span>
+      </button>
+
+      <nav class="nav" id="primary-nav" aria-label="主导航">
+        <a href="#features">功能</a>
+        <a href="#flow">流程</a>
+        <a href="#gallery">界面</a>
+        <a href="#download">下载</a>
+        <a class="nav-github" href="https://github.com/JudeKwong/ReleaseHub" target="_blank" rel="noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2.18c-3.2.7-3.88-1.36-3.88-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.76.4-1.27.74-1.57-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .96-.31 3.17 1.18a10.96 10.96 0 0 1 5.77 0c2.2-1.5 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.67.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
+          GitHub
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Windows 发布工作台</p>
+          <h1 id="hero-title">
+            <span>把版本、预检</span>
+            <span>和发布，</span>
+            <span><em>理清在一屏。</em></span>
+          </h1>
+          <p class="lead hero-lead">ReleaseDeck 把散落在多个项目里的版本证据、预检结果与 GitHub Release 收进一个本地优先的 Windows 工作台。读得清，停得住，每一步由你确认。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#download">下载 ReleaseDeck <span class="btn-meta">0.1.0</span></a>
+            <a class="btn btn-secondary" href="https://github.com/JudeKwong/ReleaseHub" target="_blank" rel="noreferrer">在 GitHub 查看 <span aria-hidden="true">↗</span></a>
+          </div>
+          <ul class="hero-meta" aria-label="版本信息">
+            <li>Windows 10 / 11 x64</li>
+            <li>单文件便携</li>
+            <li>MIT License</li>
+            <li>无遥测</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-glow" aria-hidden="true"></div>
+          <figure class="app-frame">
+            <div class="app-frame-bar" aria-hidden="true">
+              <span class="win-dot"></span><span class="win-dot"></span><span class="win-dot"></span>
+              <span class="app-frame-label">ReleaseDeck / 发布台</span>
+            </div>
+            <button class="app-shot-button" type="button" data-preview="assets/app-overview.webp" data-title="一屏概览" aria-label="放大查看一屏概览截图">
+              <img src="assets/app-overview.webp" width="1260" height="810" alt="ReleaseDeck 主界面：左侧项目列表，右侧 Northstar 项目版本摘要、四项状态与发布操作。" fetchpriority="high" decoding="async">
+            </button>
+          </figure>
+          <div class="app-caption">
+            <span>真实界面 · 示意项目 Northstar</span>
+            <button class="text-button" type="button" data-preview="assets/app-overview.webp" data-title="一屏概览">查看大图</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="trust-strip">
+          <div class="trust-item">
+            <p class="trust-label">只读预检</p>
+            <p>扫描与检查不写入项目。</p>
+          </div>
+          <div class="trust-item">
+            <p class="trust-label">五步发布</p>
+            <p>不隐藏状态，也不跳过失败。</p>
+          </div>
+          <div class="trust-item">
+            <p class="trust-label">由你确认</p>
+            <p>写日志、上传、公开都先问你。</p>
+          </div>
+          <div class="trust-item">
+            <p class="trust-label">零遥测</p>
+            <p>设置与运行日志只留在本机。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">What it does</p>
+            <h2 id="features-title">少一点杂音，<br>多一点确定。</h2>
+          </div>
+          <p class="lead">不是又一个 CI，也不是一键发布的黑盒。ReleaseDeck 只做它该做的那一段：把信息汇总清楚，把风险先摆出来，把写操作留给你确认。</p>
+        </div>
+
+        <div class="features">
+          <article class="feature">
+            <p class="feature-num">01</p>
+            <h3>自动读项目</h3>
+            <p>从 .NET 清单、package.json、扩展 manifest 与发布目录交叉印证版本；渠道、Git 状态、最新正式版本一眼可见。</p>
+          </article>
+          <article class="feature">
+            <p class="feature-num">02</p>
+            <h3>只读预检</h3>
+            <p>检查版本证据、密钥模式与发布目录中的个人数据；只报告路径和规则名，不打开敏感文件，也不把内容写进日志。</p>
+          </article>
+          <article class="feature">
+            <p class="feature-num">03</p>
+            <h3>现有产物优先</h3>
+            <p>不运行 Build 或 Package 命令。请先用自己习惯的工具完成构建，再把成品放进 <code>releases/&lt;版本&gt;/</code>，由它检查并继续。</p>
+          </article>
+          <article class="feature">
+            <p class="feature-num">04</p>
+            <h3>上传由你挑</h3>
+            <p>默认上传整个版本目录，也可以打开文件选择器，只勾选想上传的产物。本地文件不会因此被移动或删除。</p>
+          </article>
+          <article class="feature">
+            <p class="feature-num">05</p>
+            <h3>草稿到正式，核对两次</h3>
+            <p>先上传草稿并回读全部资产：缺失、多余、大小不符都会停下。一致后再确认公开，公开后还会再核对一次。</p>
+          </article>
+          <article class="feature">
+            <p class="feature-num">06</p>
+            <h3>本地优先</h3>
+            <p>配置、缓存、运行记录和已打码日志只写本机 AppData。没有账号，没有遥测，也没有另一个云端控制台。</p>
+          </article>
+        </div>
+
+        <p class="feature-note">我们刻意没有做的三件事：不自动改版本号，不自动提交或推送代码，不结束任何正在运行的进程。</p>
+      </div>
+    </section>
+
+    <section class="section section-flow" id="flow" aria-labelledby="flow-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Release flow</p>
+            <h2 id="flow-title">五步，<br>任何一步失败都会停下。</h2>
+          </div>
+          <p class="lead">向导把每一步的状态、原因和下一步放在同一屏。正式版本只有在你确认「草稿已核对」之后，才会公开。</p>
+        </div>
+
+        <div class="flow-panel">
+          <ol class="flow-steps">
+            <li class="flow-step">
+              <span class="step-num">01</span>
+              <h3>预检</h3>
+              <p>版本证据、Git 状态与发布目录风险。有阻断项就在写入前停住。</p>
+            </li>
+            <li class="flow-step">
+              <span class="step-num">02</span>
+              <h3>检查现有产物</h3>
+              <p>版本目录存在且非空才继续；不运行构建命令，不猜产物。</p>
+            </li>
+            <li class="flow-step">
+              <span class="step-num">03</span>
+              <h3>更新日志</h3>
+              <p>给你可编辑的预览，确认才写入；写完工作区变脏也会提醒你先处理。</p>
+            </li>
+            <li class="flow-step">
+              <span class="step-num">04</span>
+              <h3>GitHub Release</h3>
+              <p>创建草稿并上传选中的资产。tag 必须已存在，不覆盖已有 Release。</p>
+            </li>
+            <li class="flow-step">
+              <span class="step-num">05</span>
+              <h3>核对远端资产</h3>
+              <p>缺失、多余或大小不符都停在草稿；公开后再次回读确认完全一致。</p>
+            </li>
+          </ol>
+          <div class="flow-foot">
+            <span class="confirm-chip">写入 CHANGELOG · 确认</span>
+            <span class="confirm-chip">上传草稿 · 确认</span>
+            <span class="confirm-chip">正式公开 · 确认</span>
+            <span class="flow-foot-note">Beta / RC 只走本地检查与日志，不上传。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Interface</p>
+            <h2 id="gallery-title">看得见的秩序。</h2>
+          </div>
+          <p class="lead">界面很克制：没有满屏的卡片和装饰，下一步做什么、为什么停住，一眼就能找到。下面是真实的本地界面节选。</p>
+        </div>
+
+        <div class="gallery-grid">
+          <button class="shot" type="button" data-preview="assets/app-overview.webp" data-title="一屏概览">
+            <img src="assets/app-overview.webp" width="1260" height="810" alt="ReleaseDeck 概览：左侧项目列表，右侧版本摘要与四项状态。" loading="lazy" decoding="async">
+            <span class="shot-caption"><strong>一屏概览</strong><span>版本、四项状态、主操作；细节按需展开</span></span>
+          </button>
+          <button class="shot" type="button" data-preview="assets/app-publish.webp" data-title="五步发布向导">
+            <img src="assets/app-publish.webp" width="1260" height="810" alt="ReleaseDeck 发布向导：五步状态列表与发布说明。" loading="lazy" decoding="async">
+            <span class="shot-caption"><strong>五步发布向导</strong><span>状态、原因和下一步，都在同一屏</span></span>
+          </button>
+          <button class="shot" type="button" data-preview="assets/app-file-picker.webp" data-title="上传文件选择器">
+            <img src="assets/app-file-picker.webp" width="860" height="700" alt="ReleaseDeck 发布设置里的文件选择器：列出 Northstar 版本目录中的文件与大小，可逐项勾选。" loading="lazy" decoding="async">
+            <span class="shot-caption"><strong>上传文件选择器</strong><span>从当前版本目录里，只勾想上传的文件</span></span>
+          </button>
+          <button class="shot" type="button" data-preview="assets/app-preflight.webp" data-title="只读预检">
+            <img src="assets/app-preflight.webp" width="1260" height="810" alt="ReleaseDeck 预检：只列出需要处理的提醒，通过项只显示数量。" loading="lazy" decoding="async">
+            <span class="shot-caption"><strong>只读预检</strong><span>只列需要处理的问题，通过的项只计数</span></span>
+          </button>
+        </div>
+        <p class="gallery-note">截图使用内置 LiquidGlass 关闭时的回退外观，方便在任何机器上展示真实布局；应用内可在设置中切换三种玻璃风格。</p>
+      </div>
+    </section>
+
+    <section class="section section-download" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <div class="download-panel">
+          <div class="download-copy">
+            <p class="eyebrow">Download · 0.1.0</p>
+            <h2 id="download-title">下载 ReleaseDeck<br>0.1.0</h2>
+            <p class="lead">Windows x64 自包含便携版。单文件就能启动，不需要另装 .NET 运行时；解压版同时保留 README、许可证与校验清单。</p>
+            <div class="download-actions">
+              <a class="btn btn-primary" href="https://github.com/JudeKwong/ReleaseHub/releases/download/v0.1.0/ReleaseDeck-0.1.0-windows-x64-portable.exe">
+                下载单文件版 <span class="btn-meta">EXE · 69.51 MB</span>
+              </a>
+              <a class="btn btn-secondary" href="https://github.com/JudeKwong/ReleaseHub/releases/download/v0.1.0/ReleaseDeck-0.1.0-windows-x64-portable.zip">
+                下载完整便携包 <span class="btn-meta">ZIP · 63.96 MB</span>
+              </a>
+            </div>
+            <ul class="download-facts">
+              <li>Windows 10 2004+ / Windows 11 x64</li>
+              <li>无需管理员权限 · 无安装程序</li>
+              <li>Git 与 gh 为可选依赖；只做本地检查时不需要 gh</li>
+            </ul>
+            <p class="download-links">
+              <a href="https://github.com/JudeKwong/ReleaseHub/releases/tag/v0.1.0" target="_blank" rel="noreferrer">GitHub Release 页面 ↗</a>
+              <a href="https://github.com/JudeKwong/ReleaseHub" target="_blank" rel="noreferrer">源代码 ↗</a>
+              <a href="https://github.com/JudeKwong/ReleaseHub/releases/download/v0.1.0/SHA256SUMS.txt">SHA256SUMS.txt</a>
+            </p>
+          </div>
+
+          <aside class="hash-card" aria-label="SHA-256 校验值">
+            <div class="hash-head">
+              <p class="hash-title">SHA-256</p>
+              <span>发布资产校验</span>
+            </div>
+            <div class="hash-row">
+              <p class="hash-label">ReleaseDeck-0.1.0-windows-x64-portable.exe</p>
+              <div class="hash-line">
+                <code data-checksum>8eb496a8b760fb5ab90ec2493592be795f274e30ee88cf8ccdc201f2b90a0b54</code>
+                <button class="copy-button" type="button" data-copy>复制</button>
+              </div>
+            </div>
+            <div class="hash-row">
+              <p class="hash-label">ReleaseDeck-0.1.0-windows-x64-portable.zip</p>
+              <div class="hash-line">
+                <code data-checksum>81c24d2feb687612fd3e574523ab35bcc8526c29af457d9fb5f69f855f9327c8</code>
+                <button class="copy-button" type="button" data-copy>复制</button>
+              </div>
+            </div>
+            <p class="hash-foot">在 PowerShell 中用 <code>Get-FileHash &lt;文件&gt; -Algorithm SHA256</code> 核对下载文件。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-layout">
+        <div>
+          <p class="eyebrow">Questions</p>
+          <h2 id="faq-title">第一次用，<br>可能会问。</h2>
+          <p class="lead faq-lead">一句话版本：ReleaseDeck 负责把版本与发布路径整理清楚，并且只在你确认后才写入。</p>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary>ReleaseDeck 会帮我构建或清理本地文件吗？</summary>
+            <p>不会。它不运行 Build / Package 命令，也没有本地清理步骤。请先用你习惯的工具把产物放进 <code>releases/&lt;版本&gt;/</code>。唯一的本地项目写操作，是你确认后的 CHANGELOG 更新。</p>
+          </details>
+          <details>
+            <summary>它会把源码或密钥上传到 GitHub 吗？</summary>
+            <p>不会上传源码。上传的是你在版本目录中确认选中的产物。只读预检会按文件名与内容模式识别疑似密钥 / 个人数据并阻断；发现敏感文件的报告也只记录路径和规则名，不保存内容。</p>
+          </details>
+          <details>
+            <summary>为什么默认上传「全部产物」？</summary>
+            <p>这符合「远端保留全量、本地由你整理」的发布习惯，也省去填写复杂规则。真正上传前，向导仍会列出完整清单并让你确认。想只上传部分文件，可以在发布设置里选「自己选文件」。</p>
+          </details>
+          <details>
+            <summary>需要 Git 和 gh 吗？</summary>
+            <p>只读看板、预检和本地日志更新不需要 gh。发布到 GitHub Release 才需要本机已登录的 <code>gh</code>；版本识别和 GitHub 仓库发现会使用 Git。ReleaseDeck 不保存 token，也不读取 GitHub 密码。</p>
+          </details>
+          <details>
+            <summary>这是第一个版本，能做什么？</summary>
+            <p>0.1.0 包含自动发现项目、只读预检、五步发布向导、文件选择器、CHANGELOG 预览写入、GitHub 草稿上传 / 回读 / 正式发布 / 再次回读，以及可选的 Windows 通知和 LiquidGlass 外观。它不会替你改变版本号、提交、推送 tag 或删除任何远端 Release。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="ReleaseDeck 发布台 首页">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="#d3e4fb"/>
+            <g fill="#0f1723">
+              <rect x="17" y="19" width="31" height="6" rx="3"/>
+              <rect x="17" y="29" width="25" height="6" rx="3" fill="#14202f"/>
+              <rect x="24" y="39" width="24" height="6" rx="3" fill="#1b2a40"/>
+            </g>
+          </svg>
+          <span class="brand-name">ReleaseDeck</span>
+          <span class="brand-cn">发布台</span>
+        </a>
+        <p>把发布，理清楚。<br>本地优先的 Windows 发布工作台。</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <p class="footer-heading">产品</p>
+          <a href="#features">功能</a>
+          <a href="#flow">流程</a>
+          <a href="#gallery">界面</a>
+          <a href="#download">下载</a>
+        </div>
+        <div>
+          <p class="footer-heading">项目</p>
+          <a href="https://github.com/JudeKwong/ReleaseHub" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://github.com/JudeKwong/ReleaseHub/releases/tag/v0.1.0" target="_blank" rel="noreferrer">Release 0.1.0</a>
+          <a href="https://github.com/JudeKwong/ReleaseHub/blob/main/README.md" target="_blank" rel="noreferrer">使用说明</a>
+          <a href="https://github.com/JudeKwong/ReleaseHub/blob/main/LICENSE" target="_blank" rel="noreferrer">MIT License</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© <span id="year">2026</span> Jude Kwong · ReleaseDeck</p>
+      <p class="footer-domain">ReleaseHub.JudeKwong.com</p>
+    </div>
+  </footer>
+
+  <dialog class="preview-dialog" id="preview-dialog" aria-labelledby="preview-title">
+    <div class="preview-inner">
+      <div class="preview-head">
+        <p id="preview-title">界面预览</p>
+        <button class="dialog-close" type="button" data-close-preview aria-label="关闭大图">关闭 <span aria-hidden="true">✕</span></button>
+      </div>
+      <img id="preview-image" src="assets/app-overview.webp" width="1260" height="810" alt="">
+    </div>
+  </dialog>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

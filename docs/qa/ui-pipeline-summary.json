@@ -1,0 +1,183 @@
+{
+    "startedAt":  "2026-12-26T20:25:43.6463085+08:00",
+    "qaDirectory":  "qa\\ui-pipeline-20261226-202543",
+    "scenarios":  {
+                      "beta":  {
+                                   "outcome":  "Succeeded",
+                                   "runId":  "20261226-202546-BetaApp-1-0-0beta1",
+                                   "releaseFiles":  [
+                                                        "BetaApp-1.0.0beta1-source.zip",
+                                                        "BetaApp-1.0.0beta1-windows-installer.msi",
+                                                        "portable/BetaApp.exe"
+                                                    ],
+                                   "steps":  [
+                                                 {
+                                                     "kind":  "Preflight",
+                                                     "status":  "Done",
+                                                     "summary":  "通过（1 个注意项）· 只读"
+                                                 },
+                                                 {
+                                                     "kind":  "PrepareArtifacts",
+                                                     "status":  "Done",
+                                                     "summary":  "找到 3 个现成文件；不运行构建或打包"
+                                                 },
+                                                 {
+                                                     "kind":  "Changelog",
+                                                     "status":  "Done",
+                                                     "summary":  "已按预览确认写入 CHANGELOG"
+                                                 },
+                                                 {
+                                                     "kind":  "GitHubRelease",
+                                                     "status":  "Skipped",
+                                                     "summary":  "Beta / RC 按规则只保留本地，不上传"
+                                                 },
+                                                 {
+                                                     "kind":  "VerifyRemote",
+                                                     "status":  "Skipped",
+                                                     "summary":  "仅正式版需要核对远端资产"
+                                                 }
+                                             ]
+                               },
+                      "formal":  {
+                                     "outcome":  "Succeeded",
+                                     "runId":  "20261226-202549-ReleaseApp-2-0-0",
+                                     "releaseUrl":  "https://github.com/example/ReleaseApp/releases/tag/v2.0.0",
+                                     "releaseFiles":  [
+                                                          "portable/ReleaseApp.exe",
+                                                          "ReleaseApp-2.0.0-source.zip",
+                                                          "ReleaseApp-2.0.0-windows-installer.msi"
+                                                      ],
+                                     "remoteAssets":  [
+                                                          "ReleaseApp.exe",
+                                                          "ReleaseApp-2.0.0-source.zip",
+                                                          "ReleaseApp-2.0.0-windows-installer.msi"
+                                                      ],
+                                     "steps":  [
+                                                   {
+                                                       "kind":  "Preflight",
+                                                       "status":  "Done",
+                                                       "summary":  "通过（0 个注意项）· 只读"
+                                                   },
+                                                   {
+                                                       "kind":  "PrepareArtifacts",
+                                                       "status":  "Done",
+                                                       "summary":  "找到 3 个现成文件；不运行构建或打包"
+                                                   },
+                                                   {
+                                                       "kind":  "Changelog",
+                                                       "status":  "Done",
+                                                       "summary":  "CHANGELOG 已包含 2.0.0，未重复写入"
+                                                   },
+                                                   {
+                                                       "kind":  "GitHubRelease",
+                                                       "status":  "Done",
+                                                       "summary":  "草稿已上传：3 个资产；等待回读核对"
+                                                   },
+                                                   {
+                                                       "kind":  "VerifyRemote",
+                                                       "status":  "Done",
+                                                       "summary":  "已发布并回读核对：3/3 资产，无缺失 / 多余 / 大小不符"
+                                                   }
+                                               ]
+                                 },
+                      "mismatch":  {
+                                       "outcome":  "Failed",
+                                       "summary":  "草稿 Release 资产核对未通过，未公开。草稿仍保留在远端。",
+                                       "steps":  [
+                                                     {
+                                                         "kind":  "Preflight",
+                                                         "status":  "Done",
+                                                         "summary":  "通过（0 个注意项）· 只读"
+                                                     },
+                                                     {
+                                                         "kind":  "PrepareArtifacts",
+                                                         "status":  "Done",
+                                                         "summary":  "找到 3 个现成文件；不运行构建或打包"
+                                                     },
+                                                     {
+                                                         "kind":  "Changelog",
+                                                         "status":  "Done",
+                                                         "summary":  "CHANGELOG 已包含 2.0.0，未重复写入"
+                                                     },
+                                                     {
+                                                         "kind":  "GitHubRelease",
+                                                         "status":  "Done",
+                                                         "summary":  "草稿已上传：3 个资产；等待回读核对"
+                                                     },
+                                                     {
+                                                         "kind":  "VerifyRemote",
+                                                         "status":  "Failed",
+                                                         "summary":  "草稿资产不符：多余：unexpected-extra.bin"
+                                                     }
+                                                 ],
+                                       "draft":  true
+                                   },
+                      "pause":  {
+                                    "outcome":  "InProgress",
+                                    "awaitingCleanGit":  true,
+                                    "steps":  [
+                                                  {
+                                                      "kind":  "Preflight",
+                                                      "status":  "Done",
+                                                      "summary":  "通过（1 个注意项）· 只读"
+                                                  },
+                                                  {
+                                                      "kind":  "PrepareArtifacts",
+                                                      "status":  "Done",
+                                                      "summary":  "找到 3 个现成文件；不运行构建或打包"
+                                                  },
+                                                  {
+                                                      "kind":  "Changelog",
+                                                      "status":  "Done",
+                                                      "summary":  "已按预览确认写入 CHANGELOG"
+                                                  },
+                                                  {
+                                                      "kind":  "GitHubRelease",
+                                                      "status":  "Blocked",
+                                                      "summary":  "等待 Git 工作区干净；ReleaseDeck 不自动提交或推送"
+                                                  },
+                                                  {
+                                                      "kind":  "VerifyRemote",
+                                                      "status":  "Pending",
+                                                      "summary":  "等待"
+                                                  }
+                                              ],
+                                    "remoteReleases":  0
+                                },
+                      "resume":  {
+                                     "outcome":  "Succeeded",
+                                     "runId":  "20261226-202601-ResumeApp-2-1-0",
+                                     "releaseUrl":  "https://github.com/example/ResumeApp/releases/tag/v2.1.0",
+                                     "awaitingCleanGit":  false,
+                                     "steps":  [
+                                                   {
+                                                       "kind":  "Preflight",
+                                                       "status":  "Done",
+                                                       "summary":  "通过（1 个注意项）· 只读"
+                                                   },
+                                                   {
+                                                       "kind":  "PrepareArtifacts",
+                                                       "status":  "Done",
+                                                       "summary":  "找到 3 个现成文件；不运行构建或打包"
+                                                   },
+                                                   {
+                                                       "kind":  "Changelog",
+                                                       "status":  "Done",
+                                                       "summary":  "CHANGELOG 已包含 2.1.0，未重复写入"
+                                                   },
+                                                   {
+                                                       "kind":  "GitHubRelease",
+                                                       "status":  "Done",
+                                                       "summary":  "草稿已上传：3 个资产；等待回读核对"
+                                                   },
+                                                   {
+                                                       "kind":  "VerifyRemote",
+                                                       "status":  "Done",
+                                                       "summary":  "已发布并回读核对：3/3 资产，无缺失 / 多余 / 大小不符"
+                                                   }
+                                               ]
+                                 }
+                  },
+    "finishedAt":  "2026-12-26T20:26:04.0781357+08:00",
+    "passed":  true
+}

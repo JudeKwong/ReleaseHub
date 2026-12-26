@@ -1,0 +1,16 @@
+name = "releasehub-site"
+main = "worker.js"
+compatibility_date = "2026-12-06"
+workers_dev = false
+
+routes = [
+  { pattern = "releasehub.judekwong.com", custom_domain = true },
+  { pattern = "release-hub.judekwong.com", custom_domain = true }
+]
+
+[assets]
+directory = "../website"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+run_worker_first = true
